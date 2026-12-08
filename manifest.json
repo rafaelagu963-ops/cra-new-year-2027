@@ -1,0 +1,11 @@
+{
+  "name": "CRA NEW YEAR 2027",
+  "short_name": "CRA 2027",
+  "description": "Uma experiência especial de boas-vindas a 2027.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#D4AF37",
+  "orientation": "portrait",
+  "lang": "pt"
+}

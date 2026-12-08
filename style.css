@@ -1,0 +1,163 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle, #252525, #050505);
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.container {
+  width: 90%;
+  max-width: 850px;
+  padding: 40px 20px;
+}
+
+h1 {
+  color: #d4af37;
+  font-size: clamp(25px, 5vw, 48px);
+  letter-spacing: 5px;
+}
+
+h2 {
+  color: #ffd700;
+  font-size: clamp(65px, 12vw, 110px);
+  margin: 15px 0;
+  text-shadow: 0 0 25px #d4af37;
+}
+
+.subtitle {
+  color: #cccccc;
+  font-size: 18px;
+  margin-bottom: 35px;
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 35px;
+}
+
+.time {
+  background: #171717;
+  border: 1px solid #b99735;
+  border-radius: 15px;
+  padding: 20px 8px;
+  box-shadow: 0 0 15px #b9973530;
+}
+
+.time span {
+  color: #ffd700;
+  font-size: clamp(28px, 6vw, 45px);
+  font-weight: bold;
+}
+
+.time p {
+  color: #cccccc;
+  margin-top: 10px;
+}
+
+#message {
+  color: #e5c76b;
+  margin: 25px 0;
+  font-size: 20px;
+}
+
+button {
+  background: linear-gradient(45deg, #a67c00, #ffd700);
+  color: #111;
+  border: none;
+  padding: 16px 28px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 20px #ffd700;
+}
+
+.hidden {
+  display: none;
+}
+
+#surprise {
+  margin-top: 30px;
+  padding: 25px;
+  background: #171717;
+  border: 1px solid #d4af37;
+  border-radius: 15px;
+}
+
+#surprise h2 {
+  font-size: 35px;
+}
+
+#surprise p {
+  line-height: 1.7;
+  margin-top: 12px;
+}
+
+footer {
+  color: #888;
+  margin-top: 50px;
+  font-size: 13px;
+}
+
+@media (max-width: 500px) {
+  .countdown {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  h1 {
+    letter-spacing: 2px;
+  }
+}
+
+#fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+  display: none;
+}
+
+body.new-year #fireworks {
+  display: block;
+}
+
+body.new-year {
+  overflow-x: hidden;
+}
+
+#surprise:not(.hidden) {
+  position: relative;
+  z-index: 11;
+  animation: reveal 2s ease;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
