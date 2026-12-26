@@ -464,3 +464,25 @@ if ("serviceWorker" in navigator) {
       });
   });
 }
+
+// CRA NOTIFICAÇÕES
+
+const notifyBtn = document.getElementById("notifyBtn");
+
+notifyBtn.addEventListener("click", () => {
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  window.OneSignalDeferred.push(async (OneSignal) => {
+    if (!OneSignal.Notifications.isPushSupported()) {
+      alert("Este navegador não permite notificações. No iPhone, adicione primeiro o site ao ecrã principal.");
+      return;
+    }
+
+    await OneSignal.User.PushSubscription.optIn();
+
+    if (OneSignal.Notifications.permission) {
+      notifyBtn.textContent = "✅ Notificações ativadas";
+    } else {
+      alert("As notificações não foram permitidas.");
+    }
+  });
+});
