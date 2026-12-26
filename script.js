@@ -1,6 +1,7 @@
 // CRA NEW YEAR 2027
 
-const targetDate = new Date("2027-01-01T00:00:00Z").getTime();
+// Meia-noite de 1 de janeiro no relógio de cada pessoa (mês 0 = janeiro)
+const targetDate = new Date(2027, 0, 1, 0, 0, 0).getTime();
 
 let celebrationStarted = false;
 
@@ -76,12 +77,12 @@ function speakGreeting() {
   const voice = new SpeechSynthesisUtterance(
     "Feliz Ano Novo 2027! Que este novo ano lhe traga muita saúde, paz, felicidade e grandes conquistas. São os votos de Chigozie Rafael Agú e da CRA Global Technologies.",
   );
-  voice.lang = "en-ING";
-  const ingland = speechSynthesis
+  voice.lang = "pt-PT";
+  const portuguese = speechSynthesis
     .getVoices()
-    .find((v) => v.lang.replace("_", "-") === "en-NG");
-  if (ingland) voice.voice = ingland;
-  voice.rate = 0.7;
+    .find((v) => v.lang.replace("_", "-").startsWith("pt"));
+  if (portuguese) voice.voice = portuguese;
+  voice.rate = 0.85;
   speechSynthesis.speak(voice);
 }
 

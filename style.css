@@ -161,3 +161,27 @@ body.new-year {
     transform: scale(1);
   }
 }
+
+/* Botão de som no canto, sem empurrar o conteúdo */
+#soundBtn {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 12;
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+/* Botão de som escondido (o som continua ligado) */
+#soundBtn {
+  display: none;
+}
+
+/* Botões de partilha visíveis antes e depois da meia-noite */
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+}
