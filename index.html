@@ -33,6 +33,18 @@
     <meta name="theme-color" content="#D4AF37" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
   </head>
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function (OneSignal) {
+    await OneSignal.init({
+      appId: "4a6e7969-e770-45ea-b272-d9ec22d8d05c",
+      safari_web_id: "web.onesignal.auto.52db6e33-5c43-4c7e-8893-c04dfe7146e4",
+      serviceWorkerPath: "cra-new-year-2027/push/onesignal/OneSignalSDKWorker.js",
+      serviceWorkerParam: { scope: "/cra-new-year-2027/push/onesignal/" },
+    });
+  });
+</script>
   <body>
     <canvas id="fireworks"></canvas>
     <button id="soundBtn" type="button" aria-pressed="true">
